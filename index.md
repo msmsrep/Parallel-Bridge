@@ -202,7 +202,7 @@ Chrome で拡張機能を追加したあとは、ツールバーのパズルの�
 | 設定フォルダを開く | 設定ファイルの保存先を開きます |
 
 <figure class="shot">
-  <img src="{{ '/assets/img/guide/ja/app-settings.png' | relative_url }}" alt="アプリの設定画面 (確認なしで開ける共有と言語)" loading="lazy">
+  <img src="{{ '/assets/img/guide/ja/app-settings.png' | relative_url }}" alt="アプリの設定画面。動作テスト、確認なしで開ける共有、拡張機能の入手、言語が並ぶ" loading="lazy">
 </figure>
 
 <figure class="shot">

@@ -196,7 +196,7 @@ Launch Parallel-Bridge-LocalLink from the Start menu to open its settings window
 | Open settings folder | Opens where the settings file is stored |
 
 <figure class="shot">
-  <img src="{{ '/assets/img/guide/en/app-settings.png' | relative_url }}" alt="App settings: shares that open without asking, and language" loading="lazy">
+  <img src="{{ '/assets/img/guide/en/app-settings.png' | relative_url }}" alt="App settings: Try it, shares that open without asking, browser extension, and language" loading="lazy">
 </figure>
 
 <figure class="shot">
