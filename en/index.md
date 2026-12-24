@@ -105,7 +105,7 @@ See [Prompts and permissions at a glance](#rules) for what this covers.
 | Click | Open the folder and select the item (recommended) |
 | Shift + click | Open with the default app |
 | Ctrl + click | Just copy the path |
-| Right-click → "Parallel-Bridge" | Choose any of the three from a menu |
+| Right-click → "Parallel-Bridge for Edge" ("Parallel-Bridge for Chrome" in Chrome) | Choose any of the three from a menu |
 
 If a path isn't a link, **select the text and right-click it**. This also works for paths that contain spaces.
 
@@ -221,6 +221,13 @@ Launch Parallel-Bridge-LocalLink from the Start menu to open its settings window
 - If the path is plain text rather than an `<a>` link, turn on
   "Also link paths in page text" for that site in the options.
 - Reload pages that were already open before you enabled the site or changed a setting.
+
+### Parallel-Bridge doesn't appear in the right-click menu
+
+- Make sure you pressed "Enable on this site" for that site.
+- The menu appears only when you right-click a link to a shared folder or text you have selected.
+- It may not appear for links whose server name contains non-English characters.
+  Click the link as usual, or select the path text and right-click it.
 
 ### "This server isn't on the allowed list"
 

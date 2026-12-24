@@ -13,7 +13,7 @@ image: /assets/img/og-en.png
 
 Applies to: the Windows app "Parallel-Bridge-LocalLink", the Edge extension "Parallel-Bridge for Edge", and the Chrome extension "Parallel-Bridge for Chrome"
 
-Last updated: 2026-12-24
+Last updated: 2026-12-25
 
 ## Summary
 
@@ -66,7 +66,9 @@ The extension reads page content **only on sites you have enabled**, to find sha
 text that looks like a share path.
 On sites you have not enabled, it does not access page content at all.
 
-Paths it finds are handed **only to the Parallel-Bridge-LocalLink app on your own PC** when you click them.
+When you use the right-click menu, it also reads the address of the link you right-clicked and the text you had selected.
+
+Paths it finds are handed **only to the Parallel-Bridge-LocalLink app on your own PC**, when you click a link or choose an item from the right-click menu.
 They are never sent to an external server.
 
 ### What is stored

@@ -13,7 +13,7 @@ image: /assets/img/og-ja.png
 
 対象: Windows アプリ「Parallel-Bridge-LocalLink」、Edge 拡張機能「Parallel-Bridge for Edge」および Chrome 拡張機能「Parallel-Bridge for Chrome」
 
-最終更新日: 2026-12-24
+最終更新日: 2026-12-25
 
 ## 概要
 
@@ -66,7 +66,9 @@ Parallel-Bridge-LocalLink は、社内ネットワーク (LAN) 上の Web ペー
 共有フォルダへのリンクや、共有フォルダのパスらしき文字列を探します。
 有効にしていないサイトでは、ページの内容に一切アクセスしません。
 
-見つけたパスは、あなたがクリックしたときに、**あなたのパソコン上の Parallel-Bridge-LocalLink アプリにだけ**渡されます。
+右クリックメニューを使ったときは、右クリックしたリンクのリンク先と、選択していた文字列も読みます。
+
+見つけたパスは、あなたがリンクをクリックするか、右クリックメニューの項目を選んだときに、**あなたのパソコン上の Parallel-Bridge-LocalLink アプリにだけ**渡されます。
 外部のサーバーには送信しません。
 
 ### 保存する情報
