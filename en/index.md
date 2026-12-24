@@ -105,6 +105,9 @@ See [Prompts and permissions at a glance](#rules) for what this covers.
 | Click | Open the folder and select the item (recommended) |
 | Shift + click | Open with the default app |
 | Ctrl + click | Just copy the path |
+| Right-click → "Parallel-Bridge" | Choose any of the three from a menu |
+
+If a path isn't a link, **select the text and right-click it**. This also works for paths that contain spaces.
 
 You can change the default under "When you click a link" in the extension options.
 

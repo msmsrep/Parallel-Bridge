@@ -86,6 +86,7 @@ That sync is a feature of Microsoft Edge / Google Chrome and follows the browser
 |---|---|
 | Storage | To save the settings above |
 | Scripting, active tab | To run the link conversion, only on sites you enabled |
+| Context menus | To open the path in a link you right-click or text you select, on sites you enabled |
 | Site access (optional) | Requested per site, only when you press "Enable on this site" |
 
 ## Third parties
