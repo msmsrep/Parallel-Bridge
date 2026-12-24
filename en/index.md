@@ -87,6 +87,7 @@ To stop, choose "Disable on this site" from the same icon.
 
 If you will use the same share (`\\server\share`) often, press **"Always allow this share"**
 in the confirmation dialog to skip it next time.
+Permission to open files directly (such as with Shift + click) is remembered separately for each file type, for example `.xlsx`.
 
 ### Click modifiers
 
@@ -175,7 +176,7 @@ available offline, you can continue with "Open anyway".
 
 ### "Programs aren't opened directly"
 
-Executables such as `.exe` or `.bat` are never launched directly.
+Executables such as `.exe` or `.bat`, and files that can carry programs such as `.msc` or `.iso`, are never launched directly.
 The folder that contains them is shown instead.
 
 ### The browser confirmation appears every time
