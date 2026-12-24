@@ -87,7 +87,7 @@ To stop, choose "Disable on this site" from the same icon.
 
 If you will use the same share (`\\server\share`) often, press **"Always allow this share"**
 in the confirmation dialog to skip it next time.
-Permission to open files directly (such as with Shift + click) is remembered separately for each file type, for example `.xlsx`.
+See [Prompts and permissions at a glance](#rules) for what this covers.
 
 ### Click modifiers
 
@@ -103,7 +103,56 @@ You can change the default under "When you click a link" in the extension option
   <img src="{{ '/assets/img/guide/en/click-action.png' | relative_url }}" alt="The "When you click a link" extension option" loading="lazy">
 </figure>
 
-## 4. Settings
+## 4. Prompts and permissions at a glance {#rules}
+
+A normal click **only shows the folder**, so it works for every type of file.
+The file type matters only when you **open a file directly** (such as with Shift + click).
+
+| Action | When the app asks | What "Always allow this share" covers |
+|---|---|---|
+| Show in folder | Every time, until you allow the share | Everything in that share |
+| Copy the path | Every time, until you allow the share | Shared with "Show in folder" |
+| Open directly | Every time, until you allow that file type in the share | Only files of the same type in that share |
+
+For example, if you allow opening `.xlsx` files directly from `\\fileserver\share`,
+the app still asks before opening a `.pdf` from that share, or an `.xlsx` from another share.
+
+What you have allowed is listed under "Shares that open without asking" in the [app settings](#app-settings), where you can remove it at any time.
+
+| Row in the list | Meaning |
+|---|---|
+| `\\fileserver\share` | Showing folders and copying paths |
+| `\\fileserver\share\*.xlsx` | Opening `.xlsx` files directly |
+| `\\fileserver\share\*.` | Opening items without an extension (usually folders) directly |
+
+The browser's own confirmation is separate and appears per site.
+
+### Files that are never opened directly {#blocked-types}
+
+Whatever you have allowed, these types are not opened directly. The folder that contains them is shown instead.
+
+| Kind | Extensions |
+|---|---|
+| Programs and scripts | `.exe` `.com` `.scr` `.pif` `.cpl` `.bat` `.cmd` `.ps1` `.psm1` `.ps1xml` `.vbs` `.vbe` `.js` `.jse` `.wsf` `.wsh` `.wsc` `.sct` `.hta` `.jar` `.jnlp` `.py` `.pyw` `.pyz` |
+| Installers | `.msi` `.msp` `.mst` `.msix` `.msixbundle` `.appx` `.appxbundle` `.appinstaller` `.application` `.appref-ms` |
+| Windows settings and administration | `.reg` `.inf` `.msc` `.chm` `.diagcab` `.settingcontent-ms` |
+| Shortcuts and connections | `.lnk` `.url` `.rdp` `.library-ms` `.search-ms` `.searchconnector-ms` |
+| Office add-ins | `.xll` `.wll` `.xla` `.xlam` `.ppam` |
+| Disk images | `.iso` `.img` `.vhd` `.vhdx` |
+
+Documents with macros, such as `.xlsm` and `.docm`, can be opened directly.
+"Always allow" lets every document of that type in the share open without asking, so use it only for shares you trust.
+
+### Servers that can be opened {#servers}
+
+The app opens only servers that match one of the following. Anything else is stopped without a confirmation prompt.
+
+- Names without a dot, such as `fileserver`
+- Names ending in `.local` or `.lan`
+- Names in the company domain your PC has joined
+- Private IP addresses (`10.x.x.x`, `172.16.x.x` to `172.31.x.x`, `192.168.x.x`, `169.254.x.x`)
+
+## 5. Settings
 
 ### Extension options
 
@@ -125,13 +174,13 @@ Toolbar icon → "Open options".
   <figcaption>With “Also link paths in page text” on, paths written in the text become links too</figcaption>
 </figure>
 
-### App settings
+### App settings {#app-settings}
 
 Launch Parallel-Bridge-LocalLink from the Start menu to open its settings window.
 
 | Setting | What it does |
 |---|---|
-| Shares that open without asking | Shares you pressed "Always allow this share" for. Select one to remove it |
+| Shares that open without asking | What you allowed with "Always allow this share" ([how to read it](#rules)). Select a row to remove it |
 | Try it | Enter a UNC path to see how it is validated and opened |
 | Language | English / Japanese / Use Windows setting (takes effect on next start) |
 | Open settings folder | Opens where the settings file is stored |
@@ -145,7 +194,7 @@ Launch Parallel-Bridge-LocalLink from the Start menu to open its settings window
   <figcaption>"Try it" shows whether a UNC path is accepted</figcaption>
 </figure>
 
-## 5. Troubleshooting
+## 6. Troubleshooting
 
 ### Nothing happens when I click a link
 
@@ -163,7 +212,7 @@ Launch Parallel-Bridge-LocalLink from the Start menu to open its settings window
 ### "This server isn't on the allow list"
 
 For safety, Parallel-Bridge-LocalLink only reaches servers on your **local network**.
-Links pointing to servers on the internet are not opened.
+Links pointing to servers on the internet are not opened ([servers that can be opened](#servers)).
 
 <figure class="shot">
   <img src="{{ '/assets/img/guide/en/app-blocked.png' | relative_url }}" alt=""Programs aren't opened directly" and "This link can't be opened" dialogs" loading="lazy">
@@ -177,7 +226,7 @@ available offline, you can continue with "Open anyway".
 ### "Programs aren't opened directly"
 
 Executables such as `.exe` or `.bat`, and files that can carry programs such as `.msc` or `.iso`, are never launched directly.
-The folder that contains them is shown instead.
+The folder that contains them is shown instead ([full list](#blocked-types)).
 
 ### The browser confirmation appears every time
 
