@@ -66,16 +66,25 @@ It reads page content only on sites you have enabled.
 4. Grant the site access when the browser asks
 
 <figure class="shot">
-  <img src="{{ '/assets/img/guide/en/popup-enable.png' | relative_url }}" alt="Choosing "Enable on this site" from the toolbar icon" loading="lazy">
+  <img src="{{ '/assets/img/guide/en/popup-enable.png' | relative_url }}" alt="Choosing “Enable on this site” from the toolbar icon" loading="lazy">
 </figure>
 
-Share paths on that site now become links.
+Links to shared folders on that site now open with a click.
+
+Paths that are **only written as plain text**, not as links, are not included at first.
+To turn them into links too:
+
+1. Choose "Open options" from the same icon
+2. Under "Enabled sites", turn on **"Also link paths in page text"** for that site
+3. Reload the intranet page
+
 To stop, choose "Disable on this site" from the same icon.
 
 ## 3. Click a link
 
 1. **The browser asks first** — Edge/Chrome shows a confirmation for opening Parallel-Bridge-LocalLink.
    "Always allow" applies **per site**, so other sites will ask again.
+   Sites that start with `http://` don't offer "Always allow", so the browser asks every time.
 2. **Parallel-Bridge-LocalLink asks next** — it shows the **full path** it is about to open and the
    origin the link claims to come from. Check it, then press "Open".
 3. File Explorer opens with the item selected.
@@ -100,7 +109,7 @@ See [Prompts and permissions at a glance](#rules) for what this covers.
 You can change the default under "When you click a link" in the extension options.
 
 <figure class="shot">
-  <img src="{{ '/assets/img/guide/en/click-action.png' | relative_url }}" alt="The "When you click a link" extension option" loading="lazy">
+  <img src="{{ '/assets/img/guide/en/click-action.png' | relative_url }}" alt="The “When you click a link” extension option" loading="lazy">
 </figure>
 
 ## 4. Prompts and permissions at a glance {#rules}
@@ -157,6 +166,7 @@ The app opens only servers that match one of the following. Anything else is sto
 ### Extension options
 
 Toolbar icon → "Open options".
+Reload any open pages for changes to take effect.
 
 <figure class="shot">
   <img src="{{ '/assets/img/guide/en/ext-options.png' | relative_url }}" alt="The extension options page" loading="lazy">
@@ -165,7 +175,7 @@ Toolbar icon → "Open options".
 | Setting | What it does |
 |---|---|
 | Enabled sites | The sites you allowed. You can revoke them here |
-| Also link paths in page text | Turns plain `\\server\share` text into links too (off by default). Paths with spaces are recognized when wrapped in quotes or 「」 |
+| Also link paths in page text | Turns plain `\\server\share` text into links too. Set per site (off by default). Paths with spaces are recognized when wrapped in quotes or 「」 |
 | When you click a link | See the table above |
 | Mark converted links | Makes converted links easy to spot |
 
@@ -190,7 +200,7 @@ Launch Parallel-Bridge-LocalLink from the Start menu to open its settings window
 </figure>
 
 <figure class="shot">
-  <img src="{{ '/assets/img/guide/en/app-test.png' | relative_url }}" alt="The "Try it" section of the app settings" loading="lazy">
+  <img src="{{ '/assets/img/guide/en/app-test.png' | relative_url }}" alt="The “Try it” section of the app settings" loading="lazy">
   <figcaption>"Try it" shows whether a UNC path is accepted</figcaption>
 </figure>
 
@@ -206,22 +216,32 @@ Launch Parallel-Bridge-LocalLink from the Start menu to open its settings window
 
 - Make sure you pressed "Enable on this site" for that site.
 - If the path is plain text rather than an `<a>` link, turn on
-  "Also link paths in page text" in the options.
-- Reload the page if it was already open when you enabled the site.
+  "Also link paths in page text" for that site in the options.
+- Reload pages that were already open before you enabled the site or changed a setting.
 
-### "This server isn't on the allow list"
+### "This server isn't on the allowed list"
 
 For safety, Parallel-Bridge-LocalLink only reaches servers on your **local network**.
 Links pointing to servers on the internet are not opened ([servers that can be opened](#servers)).
 
 <figure class="shot">
-  <img src="{{ '/assets/img/guide/en/app-blocked.png' | relative_url }}" alt=""Programs aren't opened directly" and "This link can't be opened" dialogs" loading="lazy">
+  <img src="{{ '/assets/img/guide/en/app-blocked.png' | relative_url }}" alt="“Programs aren't opened directly” and “This link can't be opened” dialogs" loading="lazy">
 </figure>
+
+If this appears for a server inside your company, check whether the link uses a long name such as `files.example.com`.
+Unless your PC has joined that domain, the app can't tell that the server is on your network.
+Links that use a short name such as `\\files\share`, or a private IP address, will open.
+Ask whoever maintains the page to change the link.
 
 ### "This path wasn't found" / "Couldn't reach the server"
 
 Check the spelling of the path. If you are about to connect to the VPN, or the file is
 available offline, you can continue with "Open anyway".
+
+### "Couldn't open this item"
+
+This appears, with the reason, when Windows could not open the file or folder.
+Check the spelling of the path, your access to the shared folder, and whether an app that can open the file is installed.
 
 ### "Programs aren't opened directly"
 
@@ -231,6 +251,9 @@ The folder that contains them is shown instead ([full list](#blocked-types)).
 ### The browser confirmation appears every time
 
 That is how Edge and Chrome behave. "Always allow" applies **per site**, so a different site asks again.
+
+Sites that start with `http://` don't offer "Always allow", so the browser asks every time.
+If your intranet site is also available over `https://`, use that address to get the option.
 
 ## Support development
 

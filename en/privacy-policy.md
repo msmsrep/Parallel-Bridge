@@ -13,7 +13,7 @@ image: /assets/img/og-en.png
 
 Applies to: the Windows app "Parallel-Bridge-LocalLink", the Edge extension "Parallel-Bridge for Edge", and the Chrome extension "Parallel-Bridge for Chrome"
 
-Last updated: 2026-09-21
+Last updated: 2026-12-24
 
 ## Summary
 
@@ -39,11 +39,11 @@ These are used only to check that the path is in a safe form and to open File Ex
 ### What is stored on your PC
 
 The app stores the following in its private per-user app folder.
-Other users and other apps cannot read it.
+Other users of the PC, except administrators, cannot read it.
 
 | Information | Purpose |
 |---|---|
-| Settings (shares that open without asking, allowed servers, click behavior) | So you are not asked the same question again |
+| Settings (shares and file types that open without asking, allowed servers, display language) | So you are not asked the same question again, and to use the language you chose |
 
 **No history or log of the folders you open is kept.**
 
@@ -53,23 +53,10 @@ Uninstalling the app deletes all settings.
 
 The app accesses the network only **to check that the linked share exists**.
 This uses Windows' built-in file sharing (SMB) and goes to the file server named in the link.
-Displaying the folder afterwards is done by File Explorer.
+After that, File Explorer or the default app shows the folder or file.
 
 For safety, the app contacts only servers on your local network by default.
 Links pointing to servers on the internet are not opened.
-
-### The Windows registry
-
-To communicate with the browser extension, the app creates one registry key:
-
-```
-HKEY_CURRENT_USER\Software\Microsoft\Edge\NativeMessagingHosts\com.parallelbridge.host
-```
-
-The key contains only the location of a configuration file inside the app's own folder.
-Because of how Windows packaging works, the key remains after you uninstall the app,
-but the file it points to is removed, so it has no effect.
-You can delete it with Registry Editor if you wish.
 
 ## What the browser extension handles
 
@@ -100,7 +87,6 @@ That sync is a feature of Microsoft Edge / Google Chrome and follows the browser
 | Storage | To save the settings above |
 | Scripting, active tab | To run the link conversion, only on sites you enabled |
 | Site access (optional) | Requested per site, only when you press "Enable on this site" |
-| Native messaging | To communicate with the Parallel-Bridge-LocalLink app on your PC |
 
 ## Third parties
 
